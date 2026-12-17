@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생활편의 연구소</title>
+<style>
+* {box-sizing:border-box;}
+body {
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f0f5f9;
+ color:#243447;
+ line-height:1.7;
+}
+header {
+ background:#123b60;
+ color:white;
+ padding:35px 15px;
+ text-align:center;
+}
+h1 {margin:0;font-size:32px;}
+main {
+ max-width:700px;
+ margin:25px auto;
+ padding:15px;
+}
+section {
+ background:white;
+ padding:25px;
+ border-radius:16px;
+ box-shadow:0 4px 18px #00000010;
+}
+label {
+ display:block;
+ margin-top:16px;
+ font-weight:bold;
+}
+input {
+ width:100%;
+ padding:14px;
+ border:1px solid #aab8c5;
+ border-radius:8px;
+ font-size:20px;
+}
+button {
+ width:100%;
+ padding:16px;
+ margin-top:24px;
+ background:#087e70;
+ color:white;
+ border:0;
+ border-radius:8px;
+ font-size:20px;
+ cursor:pointer;
+}
+#result {
+ margin-top:20px;
+ padding:20px;
+ background:#e8f5ef;
+ border-radius:10px;
+ font-size:20px;
+ white-space:pre-line;
+}
+footer {
+ text-align:center;
+ padding:25px;
+ color:#526477;
+ font-size:14px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>생활편의 연구소</h1>
+<p>복잡한 생활정보를 쉽고 편리하게</p>
+</header>
+<main>
+<section>
+<h2>노후 생활자금 계산기</h2>
+<p>나의 생활자금은 얼마나 오래 유지될까요?</p>
+<form id="calculator">
+<label for="age">현재 나이 (세)</label>
+<input id="age" type="number" min="0" max="120" value="65" required>
+<label for="asset">보유 생활자금 (만원)</label>
+<input id="asset" type="number" min="0" value="30000" required>
+<label for="income">월 연금 및 기타 소득 (만원)</label>
+<input id="income" type="number" min="0" value="200" required>
+<label for="expense">월 생활비 (만원)</label>
+<input id="expense" type="number" min="0" value="350" required>
+<button type="submit">계산하기</button>
+</form>
+<div id="result" role="status">계산 결과가 여기에 표시됩니다.</div>
+<p>※ 물가상승률, 세금 및 투자수익률을 제외한 단순 참고용 계산입니다.</p>
+<p>입력한 금액은 별도로 저장하거나 전송하지 않습니다.</p>
+</section>
+</main>
+<footer>
+생활편의 연구소<br>
+Life Convenience Lab
+</footer>
+<script>
+document.getElementById("calculator").addEventListener("submit",function(e){
+ e.preventDefault();
+ const age=Number(document.getElementById("age").value);
+ const asset=Number(document.getElementById("asset").value);
+ const income=Number(document.getElementById("income").value);
+ const expense=Number(document.getElementById("expense").value);
+ const gap=expense-income;
+ const result=document.getElementById("result");
+ if(gap<=0){
+ result.textContent="현재 소득으로 생활비를 충당할 수 있습니다.";
+ }else{
+ const years=asset/gap/12;
+ result.textContent="월 부족금액: "+gap.toLocaleString("ko-KR")+"만원\n생활자금 유지기간: "+years.toFixed(1)+"년\n예상 자금 소진 나이: "+(age+years).toFixed(1)+"세";
+ }
+});
+</script>
+</body>
+</html>
